@@ -1,0 +1,15 @@
+{
+  "name": "hl7-codex",
+  "private": true,
+  "description": "CodeX HL7 FHIR Accelerator website: Strapi CMS + TanStack Start frontend",
+  "scripts": {
+    "env": "varlock load",
+    "compose": "varlock run -- docker compose"
+  },
+  "devDependencies": {
+    "varlock": "^1.26.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

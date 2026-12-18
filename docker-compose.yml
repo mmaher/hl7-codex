@@ -1,0 +1,81 @@
+# Local development stack for the CodeX website.
+# Run through varlock so values come from .env.schema + .env.local:
+#   make up        (or: npx varlock run -- docker compose up -d)
+
+name: ${COMPOSE_PROJECT_NAME:-hl7-codex}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?run via varlock (make up)}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cms:
+    build: ./cms
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 1337
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${POSTGRES_DB:?}
+      DATABASE_USERNAME: ${POSTGRES_USER:?}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?}
+      DATABASE_SSL: "false"
+      APP_KEYS: ${APP_KEYS:?missing, run make init}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:?}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:?}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+      STRAPI_TELEMETRY_DISABLED: "true"
+    ports:
+      - "${CMS_PORT:-1337}:1337"
+    volumes:
+      - ./cms:/opt/app
+      - cms_node_modules:/opt/app/node_modules
+      - cms_uploads:/opt/app/public/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:1337/_health').then(r=>process.exit(r.status<400?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      - cms
+    environment:
+      STRAPI_URL: ${STRAPI_URL:?}
+      PUBLIC_STRAPI_URL: ${PUBLIC_STRAPI_URL:?}
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+
+volumes:
+  postgres_data:
+  cms_node_modules:
+  cms_uploads:
+  web_node_modules:

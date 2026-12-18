@@ -1,0 +1,11 @@
+# deps
+node_modules/
+
+# env: only .env.schema is committed
+.env
+.env.*
+!.env.schema
+
+# OS / editor
+.DS_Store
+*.log

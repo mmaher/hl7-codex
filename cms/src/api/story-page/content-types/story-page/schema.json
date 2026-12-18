@@ -1,0 +1,23 @@
+{
+  "kind": "singleType",
+  "collectionName": "story_pages",
+  "info": {
+    "singularName": "story-page",
+    "pluralName": "story-pages",
+    "displayName": "Story Page",
+    "description": "Our Story long-form page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "blocks"
+    }
+  }
+}
