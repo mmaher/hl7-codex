@@ -1,0 +1,13 @@
+/* Storybook entry stylesheet: the library styles plus docs-only helpers. */
+@import '../src/styles.css';
+
+/* Scan the docs pages and Storybook config for Tailwind classes too. */
+@source '../docs';
+@source './';
+
+.sb-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 2rem;
+}

@@ -18,6 +18,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@codex/ui": "0.1.0",
+    "@strapi/blocks-react-renderer": "^1.0.2",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.17",
     "@tanstack/react-router": "1.171.0",
@@ -25,8 +27,7 @@
     "@tanstack/react-start": "1.170.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18",
-    "@strapi/blocks-react-renderer": "^1.0.2"
+    "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
     "@tanstack/devtools-vite": "0.8.8",

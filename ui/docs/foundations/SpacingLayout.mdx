@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SpacingScale } from '../blocks'
+
+<Meta title="Foundations/Spacing & Layout" />
+
+# Spacing & layout
+
+## Spacing scale
+
+A 4px base unit, using Tailwind's spacing scale (`p-4` = 16px). Stick to the steps below.
+
+<SpacingScale />
+
+| Use                                                   | Steps                         |
+| ----------------------------------------------------- | ----------------------------- |
+| Inside components (icon gaps, badge padding)          | 1–3                           |
+| Between related items (label and input, card content) | 3–6                           |
+| Between groups within a section                       | 8–12                          |
+| Between page sections                                 | `py-section` (fluid 64→120px) |
+
+## Layout tokens
+
+| Token                 | Value           | Use                                               |
+| --------------------- | --------------- | ------------------------------------------------- |
+| `--container-content` | 76rem (1216px)  | Max page width. `max-w-content`                   |
+| `--container-prose`   | 42rem (672px)   | Reading measure for long-form text                |
+| `--spacing-gutter`    | 20→40px, fluid  | Page side padding. `px-gutter`                    |
+| `--spacing-section`   | 64→120px, fluid | Vertical rhythm between bands. `py-section`       |
+| `--radius`            | 8px             | Base corner radius. Cards use `rounded-xl` (12px) |
+
+## Building blocks
+
+- **`<Container>`** centers content at `content` or `prose` width and applies the gutter.
+- **`<Section tone="default | subtle | inverse">`** is a full-width band with section spacing. Alternate `default` and `subtle` to separate topics; use `inverse` for one emphasis band per page.
+- **Templates** (`PageShell`, `ArticleLayout`, `ListingLayout`) compose these into full pages.
+
+## Grid
+
+Collections use a responsive grid: one column on mobile, two from `sm` (640px), three from `lg` (1024px), with `gap-6` (24px). Article pages use a reading column plus a 320px sidebar from `lg`.
+
+## Breakpoints
+
+Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. Design mobile first.
+
+## Elevation
+
+| Token           | Use                           |
+| --------------- | ----------------------------- |
+| `shadow-card`   | Resting cards                 |
+| `shadow-raised` | Hover state, images in heroes |
+
+Prefer borders over shadows for structure. Shadows signal interactivity.

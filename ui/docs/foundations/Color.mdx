@@ -1,0 +1,114 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ColorScale, Pairing, SemanticSwatches } from '../blocks'
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+> **Provisional palette.** Navy and ember are a starting direction that echoes HL7's heritage. Final values will follow the confirmed CodeX brand.
+
+CodeX color has two layers. **Primitives** are the raw palettes. **Semantic tokens** describe a job (`--primary`, `--muted-foreground`) and are what components use. Change a semantic token and every component follows; dark mode simply swaps semantic values.
+
+## Primitives
+
+### Navy: primary
+
+Trust, standards and institutional weight. Used for primary actions, headings on light backgrounds and the dark inverse bands.
+
+<ColorScale name="navy" />
+
+### Ember: accent
+
+A nod to the HL7 flame. Use sparingly: one call to action per view, eyebrows, highlights. Never for large areas of body text.
+
+<ColorScale name="ember" />
+
+### Teal: supporting
+
+For data visualization, diagrams and the "discovery" stage.
+
+<ColorScale name="teal" />
+
+### Slate: neutrals
+
+Text, borders and surfaces. Tailwind's slate scale, pinned to hex values.
+
+<ColorScale name="slate" />
+
+## Semantic tokens
+
+These follow [shadcn/ui](https://ui.shadcn.com/docs/theming) naming, so any shadcn component picks up CodeX styling with no changes. CodeX adds `brand`, `subtle`, `inverse`, `link` and the stage colors. Toggle **Theme** in the toolbar to see dark values.
+
+<SemanticSwatches
+  tokens={[
+    { token: '--background', use: 'Page background' },
+    { token: '--foreground', use: 'Body text' },
+    { token: '--primary', use: 'Primary actions' },
+    { token: '--secondary', use: 'Quiet fills, tags' },
+    { token: '--muted', use: 'Muted surfaces' },
+    { token: '--muted-foreground', use: 'Secondary text' },
+    { token: '--brand', use: 'Accent and key CTA' },
+    { token: '--link', use: 'Links' },
+    { token: '--subtle', use: 'Alternate sections' },
+    { token: '--inverse', use: 'Hero and footer bands' },
+    { token: '--border', use: 'Dividers, outlines' },
+    { token: '--ring', use: 'Focus rings' },
+    { token: '--destructive', use: 'Errors' },
+  ]}
+/>
+
+### Use case stages
+
+Each CodeX use case moves through three stages. The stage is always shown as a labeled badge, never by color alone.
+
+<SemanticSwatches
+  tokens={[
+    { token: '--stage-discovery', use: 'Discovery' },
+    { token: '--stage-planning', use: 'Planning' },
+    { token: '--stage-execution', use: 'Execution' },
+  ]}
+/>
+
+## Approved pairings
+
+All text pairings below meet WCAG 2.2 AA (4.5:1) for body text.
+
+<div className="sb-unstyled grid gap-2">
+  <Pairing bg="--background" fg="--foreground" label="Body text · 17.9:1" />
+  <Pairing
+    bg="--background"
+    fg="--primary"
+    label="Headings, primary · 13.6:1"
+  />
+  <Pairing
+    bg="--background"
+    fg="--muted-foreground"
+    label="Secondary text · 7.6:1"
+  />
+  <Pairing bg="--background" fg="--link" label="Links · 8.8:1" />
+  <Pairing bg="--brand" fg="--brand-foreground" label="Brand button · 5.0:1" />
+  <Pairing
+    bg="--primary"
+    fg="--primary-foreground"
+    label="Primary button · 13.6:1"
+  />
+  <Pairing
+    bg="--stage-planning-subtle"
+    fg="--stage-planning"
+    label="Planning badge · 4.8:1"
+  />
+</div>
+
+## Guidance
+
+- Ember 500 on white is only 3.4:1. Use it for large display text or decoration, never body copy. Use `--brand` (ember 600) for text and buttons.
+- Keep ember to roughly 5–10% of any screen. If everything is highlighted, nothing is.
+- On dark bands, add the `dark` class (or use `<Section tone="inverse">`). Every semantic token re-maps, so components need no special inverse styles.
+
+## In code
+
+```tsx
+<div className="bg-primary text-primary-foreground" />   // semantic utility
+<div className="border-l-4 border-l-brand" />            // CodeX addition
+<div style={{ color: 'var(--color-navy-600)' }} />       // primitive, when you must
+```

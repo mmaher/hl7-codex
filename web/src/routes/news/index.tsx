@@ -11,7 +11,7 @@ export const Route = createFileRoute('/news/')({
 function NewsIndex() {
   const posts = Route.useLoaderData()
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="text-3xl font-bold">News</h1>
       <ul className="mt-8 space-y-6">
         {posts.map((post) => (
@@ -36,6 +36,6 @@ function NewsIndex() {
         ))}
         {posts.length === 0 && <li className="text-slate-500">No posts yet. Run `make seed` or add some in Strapi.</li>}
       </ul>
-    </main>
+    </div>
   )
 }

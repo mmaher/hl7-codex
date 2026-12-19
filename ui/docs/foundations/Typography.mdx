@@ -1,0 +1,100 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TypeSample } from '../blocks'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Three open-source families, self-hosted through Fontsource, so there are no third-party font requests.
+
+| Role                         | Family         | Why                                                                                                |
+| ---------------------------- | -------------- | -------------------------------------------------------------------------------------------------- |
+| **Sans** (UI and body)       | Public Sans    | Designed for government and public-interest sites: neutral, highly legible, strong at small sizes. |
+| **Serif** (display headings) | Source Serif 4 | Gives headings editorial authority, fitting for a standards and research audience.                 |
+| **Mono** (code, identifiers) | IBM Plex Mono  | For FHIR resource names, code samples and IDs.                                                     |
+
+> Provisional: final families follow the confirmed CodeX brand. They are set once in `--font-sans`, `--font-serif` and `--font-mono`.
+
+## Display scale
+
+Display sizes are fluid: they scale smoothly between mobile and desktop with `clamp()`. Use them only for page and section titles.
+
+<TypeSample
+  label="Display 2XL"
+  spec="text-display-2xl · 48→76px"
+  className="font-serif text-display-2xl font-semibold"
+/>
+<TypeSample
+  label="Display XL"
+  spec="text-display-xl · 40→60px"
+  className="font-serif text-display-xl font-semibold"
+/>
+<TypeSample
+  label="Display LG"
+  spec="text-display-lg · 32→44px"
+  className="font-serif text-display-lg font-semibold"
+/>
+<TypeSample
+  label="Display MD"
+  spec="text-display-md · 26→32px"
+  className="font-serif text-display-md font-semibold"
+/>
+
+## Text scale
+
+<TypeSample
+  label="Heading XL"
+  spec="text-2xl · 24px · semibold"
+  className="text-2xl font-semibold tracking-tight"
+/>
+<TypeSample
+  label="Heading LG"
+  spec="text-xl · 20px · semibold"
+  className="text-xl font-semibold tracking-tight"
+/>
+<TypeSample
+  label="Heading MD"
+  spec="text-lg · 18px · semibold"
+  className="text-lg font-semibold"
+/>
+<TypeSample
+  label="Lead"
+  spec="text-lg/xl · relaxed"
+  className="text-lg leading-relaxed text-muted-foreground md:text-xl"
+>
+  CodeX is a member-driven community putting FHIR to work for patients,
+  clinicians and researchers.
+</TypeSample>
+<TypeSample
+  label="Body"
+  spec="text-base · 16px · 1.625"
+  className="text-base leading-relaxed"
+>
+  Members collaborate on use cases that move standardized oncology data into
+  practice, from discovery through execution.
+</TypeSample>
+<TypeSample
+  label="Small"
+  spec="text-sm · 14px"
+  className="text-sm text-muted-foreground"
+>
+  Published November 18, 2026 · Announcement
+</TypeSample>
+<TypeSample
+  label="Eyebrow"
+  spec="text-xs · 0.14em · uppercase"
+  className="text-xs font-semibold tracking-[0.14em] text-brand uppercase"
+>
+  Use case
+</TypeSample>
+<TypeSample label="Mono" spec="font-mono · 14px" className="font-mono text-sm">
+  Observation.code = mcode-tumor-marker-test
+</TypeSample>
+
+## Guidance
+
+- Use `<Heading level={…} size={…}>`. `level` is the HTML element for structure and screen readers; `size` is the look. Never skip levels to get a smaller heading.
+- One `display-2xl` per page at most: the page title on landing pages.
+- Body copy stays between 60 and 75 characters per line (`max-w-prose` or the `prose` container).
+- Use sentence case for headings and buttons: "Explore use cases", not "Explore Use Cases".
+- Long-form CMS content goes inside `<Prose>`, which styles headings, lists, quotes and code.

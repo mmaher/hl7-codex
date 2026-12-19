@@ -1,0 +1,10 @@
+# Build context is the repo root (for the npm workspace). Keep it small and secret-free.
+**/node_modules
+**/dist
+**/.output
+**/.tanstack
+**/.nitro
+**/storybook-static
+.git
+.env*
+cms

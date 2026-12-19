@@ -12,7 +12,7 @@ export const Route = createFileRoute('/news/$slug')({
 function PostPage() {
   const post = Route.useLoaderData()
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
+    <div className="mx-auto max-w-3xl px-6 py-12">
       <Link to="/news" className="text-sm text-blue-700 underline">
         ← All news
       </Link>
@@ -32,6 +32,6 @@ function PostPage() {
           Read on {post.sourceLabel ?? 'the source site'} →
         </a>
       )}
-    </main>
+    </div>
   )
 }

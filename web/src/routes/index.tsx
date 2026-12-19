@@ -16,7 +16,7 @@ function Home() {
   }))
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-5xl px-6 py-12">
       <section>
         <h1 className="text-4xl font-bold">{home?.heroTitle ?? 'CodeX'}</h1>
         {home?.heroSubtitle && <p className="mt-4 max-w-3xl text-lg text-slate-600">{home.heroSubtitle}</p>}
@@ -63,6 +63,6 @@ function Home() {
           ))}
         </ul>
       </section>
-    </main>
+    </div>
   )
 }

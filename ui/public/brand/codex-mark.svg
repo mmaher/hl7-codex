@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <!-- PLACEHOLDER mark: replace with the official CodeX logo (STU-27). -->
+  <rect width="32" height="32" rx="7" fill="#1b2e4d"/>
+  <path d="M10 10l12 12M22 10L10 22" stroke="#c8401a" stroke-width="3.25" stroke-linecap="round"/>
+</svg>

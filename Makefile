@@ -10,7 +10,7 @@ COMPOSE := $(VARLOCK) run -- docker compose
 
 .PHONY: help init install secrets env build up down restart logs ps \
         seed admin test lint typecheck check shell-cms shell-web psql \
-        lock clean reset wait-cms
+        lock clean reset wait-cms storybook build-storybook
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage: make \033[36m<target>\033[0m\n\n"} \
@@ -27,8 +27,9 @@ init: install secrets env build up ## First-time setup: install varlock, generat
 	@echo "✔ Ready"
 	@echo "  Website:      http://localhost:3000"
 	@echo "  Strapi admin: http://localhost:1337/admin  (create your admin user on first visit, or: make admin)"
+	@echo "  Design system: http://localhost:6006"
 
-install: ## Install root tooling (varlock)
+install: ## Install workspace deps on the host (varlock, plus web/ui for editor support)
 	npm install
 
 secrets: ## Create .env.local with random Strapi secrets (keeps an existing file)
@@ -54,11 +55,11 @@ env: ## Validate and show resolved env (secrets redacted)
 
 # ---- Lifecycle ---------------------------------------------------------------
 
-build: ## Build the cms and web images
+build: ## Build the cms, web and storybook images
 	$(COMPOSE) build
 
 up: ## Start all services in the background
-	$(COMPOSE) up -d
+	$(COMPOSE) up -d --renew-anon-volumes
 
 down: ## Stop all services (keeps data)
 	$(COMPOSE) down
@@ -88,14 +89,26 @@ admin: ## Create a Strapi admin user interactively
 
 # ---- Quality -----------------------------------------------------------------
 
-test: ## Run frontend tests
+test: ## Run frontend and design system tests
 	$(COMPOSE) exec web npm test
+	$(COMPOSE) exec -w /repo/ui web npm test
 
-lint: ## Lint the frontend
+lint: ## Lint the frontend and design system
 	$(COMPOSE) exec web npm run lint
+	$(COMPOSE) exec -w /repo/ui web npm run lint
 
-typecheck: ## Type-check the frontend
+typecheck: ## Type-check the frontend and design system
 	$(COMPOSE) exec web npm run typecheck
+	$(COMPOSE) exec -w /repo/ui web npm run typecheck
+
+# ---- Design system -----------------------------------------------------------
+
+storybook: ## Start only the design system docs (Storybook) at http://localhost:6006
+	$(COMPOSE) up -d --renew-anon-volumes storybook
+	@echo "Storybook: http://localhost:$${STORYBOOK_PORT:-6006}"
+
+build-storybook: ## Build the static design system docs site into ui/storybook-static
+	$(COMPOSE) run --rm -w /repo/ui storybook npm run build-storybook
 
 check: env lint typecheck test ## Validate env, lint, type-check and test
 
@@ -112,13 +125,13 @@ psql: ## Open psql against the Strapi database
 
 # ---- Maintenance -------------------------------------------------------------
 
-lock: ## Regenerate package-lock.json files for cms and web (in Docker, Linux deps)
+lock: ## Regenerate package-lock.json files for cms and the web/ui workspace (in Docker, Linux deps)
 	docker run --rm -v "$(CURDIR)/cms:/w" -w /w node:22-bookworm-slim npm install --package-lock-only --no-audit --no-fund
-	docker run --rm -v "$(CURDIR)/web:/w" -w /w node:22-bookworm-slim npm install --package-lock-only --no-audit --no-fund
+	docker run --rm -v "$(CURDIR):/w" -w /w node:22-bookworm-slim npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
 clean: ## Stop services and remove node_modules volumes (keeps the database)
 	$(COMPOSE) down
-	-docker volume rm $${COMPOSE_PROJECT_NAME:-hl7-codex}_cms_node_modules $${COMPOSE_PROJECT_NAME:-hl7-codex}_web_node_modules
+	-docker volume rm $${COMPOSE_PROJECT_NAME:-hl7-codex}_cms_node_modules $${COMPOSE_PROJECT_NAME:-hl7-codex}_workspace_node_modules
 
 reset: ## DANGER: stop services and delete ALL data (database + uploads)
 	@read -p "Delete the database and uploads? [y/N] " ans && [ "$$ans" = "y" ]

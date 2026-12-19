@@ -1,0 +1,82 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { DoDont } from '../blocks'
+
+<Meta title="Brand/Voice & Tone" />
+
+# Voice & tone
+
+**Voice** is who CodeX is, and it stays the same everywhere. **Tone** is how that voice adapts to the moment: a news post, a use case page, an error message.
+
+## Who we're talking to
+
+- **Clinicians and researchers** who want to know what changes for patients and studies.
+- **Implementers and engineers** who need specifics: profiles, guides, test results.
+- **Executives and member organizations** deciding whether to invest time and money.
+- **The wider HL7 and FHIR community** looking for collaboration.
+
+Write so the first group can follow along and the second group trusts the detail.
+
+## Our voice
+
+| We are            | So we                                                               | We are not            |
+| ----------------- | ------------------------------------------------------------------- | --------------------- |
+| **Collaborative** | Credit members and say "we" for the community's work.               | Self-congratulatory   |
+| **Clear**         | Use plain words, short sentences and explain acronyms on first use. | Jargon-heavy or vague |
+| **Credible**      | Back claims with use cases, data and named outcomes.                | Hype-driven           |
+| **Purposeful**    | Connect technical work to patients and care.                        | Abstract or academic  |
+| **Optimistic**    | Show momentum and progress, honestly.                               | Breathless or salesy  |
+
+## Tone by context
+
+| Context                 | Tone                | Example                                                                                               |
+| ----------------------- | ------------------- | ----------------------------------------------------------------------------------------------------- |
+| Home page and hero      | Confident, inviting | "Better cancer data for better care and research."                                                    |
+| Use case pages          | Precise, practical  | "This guide defines how radiation oncology systems share a treatment summary at the end of a course." |
+| News                    | Informative, warm   | "Twelve organizations tested registry reporting at the September Connectathon."                       |
+| Member profiles         | Respectful, factual | Role, organization and a short third-person bio.                                                      |
+| Calls to action         | Direct, specific    | "Join a use case team", not "Learn more".                                                             |
+| Errors and empty states | Calm, helpful       | "We couldn't load the latest news. Try again in a moment."                                            |
+
+## Writing guidelines
+
+- **Lead with the outcome.** Say what changes for patients, clinicians or researchers, then explain how.
+- **Spell out acronyms on first use:** "Minimal Common Oncology Data Elements (mCODE)". FHIR and HL7 need no expansion.
+- **Use sentence case** for headings, buttons and navigation.
+- **Use active voice:** "Members piloted the guide", not "The guide was piloted".
+- **Be specific with links:** "Read the implementation guide", never "click here".
+- **Keep summaries under 160 characters** for cards and previews; the CMS limits use case summaries to 600.
+- **Write dates as** November 18, 2026. Use numerals for numbers 10 and above.
+
+<DoDont
+  doText={
+    <>
+      “CodeX members built a shared format for radiation treatment summaries, so
+      treatment history can follow patients between care teams.”
+    </>
+  }
+  dontText={
+    <>
+      “CodeX is revolutionizing oncology interoperability through cutting-edge,
+      best-in-class FHIR-enabled paradigms.”
+    </>
+  }
+/>
+
+<DoDont
+  doText={<>“Join a use case team” · “Read the mCODE implementation guide”</>}
+  dontText={<>“Click here” · “Learn more” · “Submit”</>}
+/>
+
+## Names and terms
+
+| Write                     | Not                                  |
+| ------------------------- | ------------------------------------ |
+| CodeX                     | Codex, CODEX, CodeX™                 |
+| HL7 FHIR Accelerator      | FHIR accelerator program             |
+| HL7 FHIR, FHIR            | Fhir, F.H.I.R.                       |
+| mCODE                     | MCODE, Mcode                         |
+| implementation guide (IG) | spec, standard (when you mean an IG) |
+| use case                  | use-case, usecase                    |
+| Connectathon              | connect-a-thon                       |
+
+> Provisional terminology list. Confirm with the CodeX team and HL7 trademark guidance before launch.

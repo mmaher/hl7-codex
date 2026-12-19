@@ -1,27 +1,2 @@
-
-@import "tailwindcss";
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#app {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-}
-
-
-/* Basic rich-text styles for Strapi blocks content */
-.prose-codex p { margin: 0 0 1em; line-height: 1.7; }
-.prose-codex h1, .prose-codex h2, .prose-codex h3 { font-weight: 700; margin: 1.5em 0 0.5em; }
-.prose-codex h2 { font-size: 1.5rem; }
-.prose-codex h3 { font-size: 1.25rem; }
-.prose-codex ul { list-style: disc; padding-left: 1.5em; margin-bottom: 1em; }
-.prose-codex ol { list-style: decimal; padding-left: 1.5em; margin-bottom: 1em; }
-.prose-codex a { color: #1d4ed8; text-decoration: underline; }
-.prose-codex blockquote { border-left: 3px solid #cbd5e1; padding-left: 1em; color: #475569; }
+/* Tailwind, fonts, tokens and base styles all come from the design system. */
+@import '@codex/ui/styles.css';
