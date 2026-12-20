@@ -1,7 +1,24 @@
-import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Scripts,
+  createRootRoute,
+  useRouterState,
+} from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { SiteHeader } from '#/components/SiteHeader'
+import {
+  Button,
+  Container,
+  Heading,
+  Link,
+  LinkProvider,
+  PageShell,
+  SiteFooter,
+  SiteHeader,
+  Text,
+} from '@codex/ui'
+import { RouterLink } from '#/components/RouterLink'
+import { footerColumns, siteNav } from '#/components/site'
 
 import appCss from '../styles.css?url'
 
@@ -13,44 +30,67 @@ export const Route = createRootRoute({
       { title: 'CodeX | HL7 FHIR Accelerator' },
       {
         name: 'description',
-        content: 'CodeX is an HL7 FHIR Accelerator building interoperable data exchange for cancer care and research.',
+        content:
+          'CodeX is an HL7 FHIR Accelerator building interoperable data exchange for cancer care and research.',
       },
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
   }),
   shellComponent: RootDocument,
   notFoundComponent: () => (
-    <main className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="text-3xl font-bold">Page not found</h1>
-      <Link to="/" className="mt-4 inline-block text-blue-700 underline">
-        Back home
-      </Link>
-    </main>
+    <Container className="space-y-4 py-section">
+      <Heading level={1} size="display-lg">
+        Page not found
+      </Heading>
+      <Text tone="muted">
+        The page you were looking for has moved or no longer exists.
+      </Text>
+      <Button asChild variant="outline">
+        <Link href="/" variant="plain">
+          Back home
+        </Link>
+      </Button>
+    </Container>
   ),
   errorComponent: ({ error }) => (
-    <main className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="text-3xl font-bold">Something went wrong</h1>
-      <p className="mt-4 text-slate-600">{error instanceof Error ? error.message : String(error)}</p>
-      <p className="mt-2 text-sm text-slate-500">Is the CMS running? Try `make ps` and `make logs s=cms`.</p>
-    </main>
+    <Container className="space-y-4 py-section">
+      <Heading level={1} size="display-lg">
+        Something went wrong
+      </Heading>
+      <Text tone="muted">
+        {error instanceof Error ? error.message : String(error)}
+      </Text>
+      <Text size="sm" tone="muted">
+        Is the CMS running? Try `make ps` and `make logs s=cms`.
+      </Text>
+    </Container>
   ),
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
-      <body className="bg-slate-50 text-slate-900">
-        <SiteHeader />
-        {children}
-        <footer className="mt-16 border-t border-slate-200 py-8 text-center text-sm text-slate-500">
-          CodeX is an HL7 FHIR Accelerator.
-        </footer>
+      <body>
+        <LinkProvider component={RouterLink}>
+          <PageShell
+            header={<SiteHeader nav={siteNav} currentPath={pathname} />}
+            footer={<SiteFooter columns={footerColumns} />}
+          >
+            {children}
+          </PageShell>
+        </LinkProvider>
         <TanStackDevtools
           config={{ position: 'bottom-right' }}
-          plugins={[{ name: 'Tanstack Router', render: <TanStackRouterDevtoolsPanel /> }]}
+          plugins={[
+            {
+              name: 'Tanstack Router',
+              render: <TanStackRouterDevtoolsPanel />,
+            },
+          ]}
         />
         <Scripts />
       </body>

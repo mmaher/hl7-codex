@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components" />
+
+# Components
+
+`@codex/ui` extends [shadcn/ui](https://ui.shadcn.com/) with CodeX tokens and is organized by [Atomic Design](https://atomicdesign.bradfrost.com/).
+
+## Atomic structure
+
+| Level         | What it is                                                              | Examples                                                                                                       | Folder          |
+| ------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------- |
+| **Atoms**     | Smallest building blocks. Mostly shadcn primitives, restyled by tokens. | Button, Badge, Input, Avatar, Heading, Text, Link, Logo, Container                                             | `src/atoms`     |
+| **Molecules** | Small groups of atoms with one job.                                     | StageBadge, PersonChip, ResourceLink, Callout, Breadcrumb, Card, Prose, SectionHeading                         | `src/molecules` |
+| **Organisms** | Page sections, each mapped to CMS content.                              | UseCaseHero, MemberProfile, UseCaseCard, NewsCard, OrganizationLogoWall, Hero, CtaBand, SiteHeader, SiteFooter | `src/organisms` |
+| **Templates** | Page skeletons that arrange organisms.                                  | PageShell, ArticleLayout, ListingLayout                                                                        | `src/templates` |
+| **Pages**     | Templates filled with real content.                                     | The routes in `web/src/routes`                                                                                 | `web/`          |
+
+Rules of thumb: a level only imports from levels below it. Organisms never fetch data and never import the router.
+
+## Organisms and the CMS
+
+Organisms take plain props, not Strapi responses. The website maps Strapi data to props in `web/src/lib/adapters.ts`. This keeps the library testable with sample data and lets the CMS change without touching components.
+
+| Organism                       | Strapi type        | Field mapping                                                                                                                 |
+| ------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `UseCaseHero`                  | Use Case           | `title`, `stage`, `summary`, `cover` → `image`, `confluenceUrl` → `projectUrl`                                                |
+| `UseCaseCard` / `UseCaseGrid`  | Use Case           | `title`, `slug` → `href`, `stage`, `summary`, `cover` → `image`                                                               |
+| `MemberProfile` / `MemberGrid` | Person             | `name`, `role`, `organization.name`, `photo`, `bio`, `profileUrl`                                                             |
+| `OrganizationLogoWall`         | Organization       | `name`, `logo`, `website` → `href`                                                                                            |
+| `NewsCard` / `NewsList`        | Post               | `title`, `slug` or `externalUrl` → `href`, `publishedDate` → `date`, `category`, `summary`, `cover`, `sourceLabel` → `source` |
+| `Hero`                         | Home Page          | hero fields                                                                                                                   |
+| `Prose`                        | any `blocks` field | wraps the rendered rich text                                                                                                  |
+
+## Adding a shadcn component
+
+The `ui/` package has a `components.json`, so the shadcn CLI works there:
+
+```bash
+cd ui
+npx shadcn@latest add dialog
+```
+
+It lands in `src/atoms/` (imports use the package-local `#ui/*` alias). Move it to another Atomic level if it is bigger than an atom, export it from `src/index.ts`, and add a story. Tokens style it automatically.
+
+## Adding an organism
+
+1. Create `src/organisms/my-thing.tsx` with plain, typed props (reuse types from `src/lib/types.ts`).
+2. Add `my-thing.stories.tsx` with `tags: ['autodocs']` and a description of its CMS mapping.
+3. Export it from `src/index.ts`.
+4. Add sample data to `src/fixtures` if other stories need it.
+5. Add an adapter in `web/src/lib/adapters.ts` and use it in a route.
+
+## Checklist for every component
+
+- Uses semantic tokens only (`bg-primary`, not `bg-navy-800`), so dark mode and inverse bands work.
+- Keyboard reachable with a visible focus ring.
+- Passes the Accessibility panel with no violations.
+- Has a story for each meaningful state.

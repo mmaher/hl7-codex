@@ -60,7 +60,9 @@ services:
       start_period: 60s
 
   web:
-    build: ./web
+    build:
+      context: .
+      dockerfile: web/Dockerfile
     restart: unless-stopped
     depends_on:
       - cms
@@ -70,12 +72,30 @@ services:
       STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
     ports:
       - "${WEB_PORT:-3000}:3000"
-    volumes:
-      - ./web:/app
-      - web_node_modules:/app/node_modules
+    volumes: &workspace-volumes
+      - ./package.json:/repo/package.json
+      - ./package-lock.json:/repo/package-lock.json
+      - ./web:/repo/web
+      - ./ui:/repo/ui
+      - workspace_node_modules:/repo/node_modules
+      # Keep any host-installed (macOS) node_modules out of the Linux container.
+      - /repo/web/node_modules
+      - /repo/ui/node_modules
+
+  # Design system docs (Storybook) for @codex/ui: http://localhost:6006
+  storybook:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    restart: unless-stopped
+    working_dir: /repo/ui
+    command: ["npm", "run", "storybook", "--", "--host", "0.0.0.0", "--no-open", "--ci"]
+    ports:
+      - "${STORYBOOK_PORT:-6006}:6006"
+    volumes: *workspace-volumes
 
 volumes:
   postgres_data:
   cms_node_modules:
   cms_uploads:
-  web_node_modules:
+  workspace_node_modules:

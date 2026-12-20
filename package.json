@@ -1,10 +1,16 @@
 {
   "name": "hl7-codex",
   "private": true,
-  "description": "CodeX HL7 FHIR Accelerator website: Strapi CMS + TanStack Start frontend",
+  "description": "CodeX HL7 FHIR Accelerator website: Strapi CMS + TanStack Start frontend + @codex/ui design system",
+  "workspaces": [
+    "ui",
+    "web"
+  ],
   "scripts": {
     "env": "varlock load",
-    "compose": "varlock run -- docker compose"
+    "compose": "varlock run -- docker compose",
+    "storybook": "npm run storybook -w @codex/ui",
+    "build-storybook": "npm run build-storybook -w @codex/ui"
   },
   "devDependencies": {
     "varlock": "^1.26.0"

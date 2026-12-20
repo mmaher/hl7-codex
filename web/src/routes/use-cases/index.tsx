@@ -16,7 +16,7 @@ function UseCasesIndex() {
   }))
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="text-3xl font-bold">Use Cases</h1>
       {stages.map(({ stage, items }) => (
         <section key={stage} id={stage} className="mt-10">
@@ -39,6 +39,6 @@ function UseCasesIndex() {
           </div>
         </section>
       ))}
-    </main>
+    </div>
   )
 }

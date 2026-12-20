@@ -5,6 +5,7 @@ Local development stack for the new [CodeX HL7 FHIR Accelerator](https://codex.h
 | Service    | What                                   | URL                          |
 | ---------- | -------------------------------------- | ---------------------------- |
 | `web`      | TanStack Start (React) frontend        | http://localhost:3000        |
+| `storybook`| Design system docs for `@codex/ui`     | http://localhost:6006        |
 | `cms`      | Strapi 5 CMS (API + admin)             | http://localhost:1337/admin  |
 | `postgres` | Postgres 16 database for Strapi        | localhost:5432               |
 
@@ -35,8 +36,10 @@ Run `make` to see every task:
 | `make ps`        | Service status                                          |
 | `make seed`      | Seed sample content (idempotent)                        |
 | `make admin`     | Create a Strapi admin user                              |
-| `make test`      | Frontend unit tests (Vitest)                            |
-| `make lint` / `typecheck` | ESLint / TypeScript                            |
+| `make test`      | Frontend and design system tests (Vitest)               |
+| `make lint` / `typecheck` | ESLint / TypeScript (web and ui)               |
+| `make storybook` | Start only the design system docs                       |
+| `make build-storybook` | Build the static docs site into `ui/storybook-static` |
 | `make check`     | Validate env, lint, type-check, test                    |
 | `make env`       | Validate and print resolved env (secrets redacted)      |
 | `make shell-cms` / `shell-web` / `psql` | Shells into containers           |
@@ -71,8 +74,19 @@ Only **published** entries are returned.
 
 - Routes are in `web/src/routes` (file-based TanStack Router): `/`, `/news`, `/news/$slug`, `/use-cases`, `/use-cases/$slug`, `/community`, `/story`.
 - Data loads in route loaders through server functions in `web/src/lib/content.ts`, which call Strapi at `STRAPI_URL` (the internal Docker host). Media URLs are rewritten to `PUBLIC_STRAPI_URL` for the browser.
-- Styling is Tailwind v4 and deliberately minimal for now.
+- Styling is Tailwind v4 through the design system: `web/src/styles.css` imports `@codex/ui/styles.css`.
+- Strapi responses are mapped to component props in `web/src/lib/adapters.ts`.
+
+## Design system (`ui/`)
+
+`@codex/ui` holds the CodeX brand guidelines and React component library. See [ui/README.md](ui/README.md).
+
+- **Tokens:** `ui/src/tokens.css` (color, type, spacing, layout) on top of shadcn's CSS variables.
+- **Components:** shadcn/ui primitives plus CodeX components, organized by Atomic Design: `atoms/`, `molecules/`, `organisms/` (CMS-oriented, e.g. `UseCaseHero`, `MemberProfile`), `templates/`.
+- **Docs:** Storybook with MDX brand pages (color, typography, spacing and layout, voice and tone, media assets) at http://localhost:6006.
+
+The repo is an npm workspace (`ui`, `web`) with one root `package-lock.json`. The web and storybook containers share a `workspace_node_modules` volume.
 
 ## Notes
 
-- Source is bind-mounted, so edits hot-reload in both apps. `node_modules` live in Docker volumes: after changing dependencies run `make lock && make clean && make build && make up`.
+- Source is bind-mounted, so edits hot-reload in all apps, including edits to `ui/` from the website. `node_modules` live in Docker volumes: after changing dependencies run `make lock && make clean && make build && make up`.

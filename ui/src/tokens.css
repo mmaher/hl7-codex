@@ -1,0 +1,201 @@
+/*
+ * CodeX design tokens.
+ *
+ * Three layers:
+ *   1. Primitives (@theme): raw palettes, fonts, type scale and layout sizes.
+ *      These become Tailwind utilities, e.g. bg-navy-800, font-serif, text-display-lg.
+ *   2. Semantic tokens (:root / .dark): shadcn's CSS variables (--primary, --muted, ...)
+ *      plus CodeX additions (--brand, --inverse, --stage-*). Components use only these.
+ *   3. The @theme inline block in styles.css exposes the semantic tokens as utilities
+ *      (bg-primary, text-muted-foreground, bg-stage-planning, ...).
+ *
+ * PROVISIONAL: the palettes below are a placeholder direction until the HL7 / CodeX brand
+ * inputs are confirmed (Linear STU-27). Change values here; nothing else should need editing.
+ */
+
+/* `static` emits every token as a CSS variable, even if no utility uses it, so var(--color-navy-500) always works. */
+@theme static {
+  /* ---- Color primitives ------------------------------------------------- */
+
+  /* Navy: primary brand color. Trust, standards, institutional. */
+  --color-navy-50: #f1f4f9;
+  --color-navy-100: #dde5f0;
+  --color-navy-200: #bccbe1;
+  --color-navy-300: #8fa8cb;
+  --color-navy-400: #5e7faf;
+  --color-navy-500: #3d6094;
+  --color-navy-600: #2d4b7a;
+  --color-navy-700: #233c63;
+  --color-navy-800: #1b2e4d;
+  --color-navy-900: #132139;
+  --color-navy-950: #0b1424;
+
+  /* Ember: accent. A nod to the HL7 flame; use sparingly for emphasis and calls to action. */
+  --color-ember-50: #fff4ee;
+  --color-ember-100: #ffe4d5;
+  --color-ember-200: #ffc5a8;
+  --color-ember-300: #ff9e70;
+  --color-ember-400: #f97a42;
+  --color-ember-500: #ee5a24;
+  --color-ember-600: #c8401a;
+  --color-ember-700: #a53318;
+  --color-ember-800: #852c1a;
+  --color-ember-900: #6e2818;
+  --color-ember-950: #3e110a;
+
+  /* Teal: supporting color for data, diagrams and secondary highlights. */
+  --color-teal-50: #effaf9;
+  --color-teal-100: #d5f2ef;
+  --color-teal-200: #ade4df;
+  --color-teal-300: #78cfc8;
+  --color-teal-400: #45b3ac;
+  --color-teal-500: #2a9690;
+  --color-teal-600: #1f7874;
+  --color-teal-700: #1d605d;
+  --color-teal-800: #1b4d4b;
+  --color-teal-900: #1a403f;
+  --color-teal-950: #082625;
+
+  /* Slate: neutrals for text, borders and surfaces (Tailwind's slate, pinned as hex). */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  /* ---- Typography ------------------------------------------------------- */
+
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Display sizes scale fluidly with the viewport. Body sizes use Tailwind's defaults (text-sm .. text-2xl). */
+  --text-display-2xl: clamp(3rem, 2.2rem + 3.2vw, 4.75rem);
+  --text-display-2xl--line-height: 1.05;
+  --text-display-2xl--letter-spacing: -0.02em;
+  --text-display-xl: clamp(2.5rem, 1.95rem + 2.2vw, 3.75rem);
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-lg: clamp(2rem, 1.65rem + 1.4vw, 2.75rem);
+  --text-display-lg--line-height: 1.12;
+  --text-display-lg--letter-spacing: -0.015em;
+  --text-display-md: clamp(1.625rem, 1.45rem + 0.7vw, 2rem);
+  --text-display-md--line-height: 1.2;
+  --text-display-md--letter-spacing: -0.01em;
+
+  /* ---- Layout ----------------------------------------------------------- */
+
+  --container-content: 76rem; /* page content width */
+  --container-prose: 42rem; /* comfortable reading measure, ~70 characters */
+
+  --spacing-gutter: clamp(
+    1.25rem,
+    0.75rem + 2vw,
+    2.5rem
+  ); /* page side padding */
+  --spacing-section: clamp(
+    4rem,
+    2.75rem + 5vw,
+    7.5rem
+  ); /* vertical rhythm between page sections */
+
+  /* ---- Shape & motion ---------------------------------------------------- */
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-card:
+    0 1px 2px rgb(11 20 36 / 0.06), 0 4px 16px -4px rgb(11 20 36 / 0.08);
+  --shadow-raised:
+    0 2px 4px rgb(11 20 36 / 0.06), 0 16px 40px -12px rgb(11 20 36 / 0.18);
+}
+
+/* ---- Semantic tokens: light (default) ------------------------------------ */
+:root {
+  --radius: 0.5rem;
+
+  --background: #ffffff;
+  --foreground: var(--color-slate-900);
+
+  --card: #ffffff;
+  --card-foreground: var(--color-slate-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-slate-900);
+
+  --primary: var(--color-navy-800);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-navy-50);
+  --secondary-foreground: var(--color-navy-900);
+  --muted: var(--color-slate-100);
+  --muted-foreground: var(--color-slate-600);
+  --accent: var(--color-navy-50);
+  --accent-foreground: var(--color-navy-900);
+  --destructive: #dc2626;
+
+  --border: var(--color-slate-200);
+  --input: var(--color-slate-300);
+  --ring: var(--color-navy-500);
+
+  /* CodeX additions */
+  --brand: var(--color-ember-600);
+  --brand-foreground: #ffffff;
+  --subtle: var(--color-slate-50); /* alternating section background */
+  --inverse: var(
+    --color-navy-900
+  ); /* dark bands (hero, footer); pair with the .dark class */
+  --inverse-foreground: var(--color-navy-50);
+  --inverse-muted: var(--color-navy-300);
+  --link: var(--color-navy-600);
+
+  /* Use case stages */
+  --stage-discovery: var(--color-teal-700);
+  --stage-discovery-subtle: var(--color-teal-50);
+  --stage-planning: #a15c07;
+  --stage-planning-subtle: #fef6e7;
+  --stage-execution: #217a43;
+  --stage-execution-subtle: #ecf8f0;
+}
+
+/* ---- Semantic tokens: dark ----------------------------------------------- */
+.dark {
+  --background: var(--color-navy-950);
+  --foreground: var(--color-navy-50);
+
+  --card: var(--color-navy-900);
+  --card-foreground: var(--color-navy-50);
+  --popover: var(--color-navy-900);
+  --popover-foreground: var(--color-navy-50);
+
+  --primary: var(--color-navy-100);
+  --primary-foreground: var(--color-navy-950);
+  --secondary: var(--color-navy-800);
+  --secondary-foreground: var(--color-navy-50);
+  --muted: var(--color-navy-900);
+  --muted-foreground: var(--color-navy-300);
+  --accent: var(--color-navy-800);
+  --accent-foreground: var(--color-navy-50);
+  --destructive: #f87171;
+
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: var(--color-navy-400);
+
+  --brand: var(--color-ember-400);
+  --brand-foreground: var(--color-navy-950);
+  --subtle: var(--color-navy-900);
+  --inverse: var(--color-navy-900);
+  --inverse-foreground: var(--color-navy-50);
+  --inverse-muted: var(--color-navy-300);
+  --link: var(--color-navy-200);
+
+  --stage-discovery: var(--color-teal-300);
+  --stage-discovery-subtle: rgb(69 179 172 / 0.14);
+  --stage-planning: #f5b945;
+  --stage-planning-subtle: rgb(245 185 69 / 0.14);
+  --stage-execution: #6dd49a;
+  --stage-execution-subtle: rgb(109 212 154 / 0.14);
+}
